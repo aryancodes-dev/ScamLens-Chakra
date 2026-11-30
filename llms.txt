@@ -1,0 +1,17 @@
+# ScamLens Chakra
+
+> ScamLens Chakra is a dependable decision system for the Student Chakra hackathon by Aryan Kumar Shah. Paste a suspicious message, link, job offer or payment request and get a typed decision — ALLOW, WARN, BLOCK or ESCALATE — with plain-language reasons, confidence gates, a human escalation queue and a decision log that never deletes anything. Free, no signup, works offline on your device.
+
+## What it does
+
+- Checks messages, links, job offers and payment requests against real scam patterns: urgency, OTP requests, advance fees, fake prizes, impersonation, suspicious jobs, guaranteed returns, card and password demands, UPI tricks, QR traps and fake KYC threats.
+- Checks links: plain http, raw IP addresses, shortened links, odd hosts and brand lookalike domains.
+- Rules decide, never the AI. An AI only explains a result, only when the user taps Explain, and only with the user's own key, which stays on their device.
+- Built-in evaluation over 30 real examples: 25 of 30 correct (83.3%), all 12 scams caught. Misses are shown, not hidden.
+- Everything runs on the device: PWA with offline support, on-device OCR for photos of messages, no upload, no signup.
+
+## Links
+
+- Live site: https://aryancodes-dev.github.io/scamlens-chakra/
+- Source: https://github.com/aryancodes-dev/scamlens-chakra
+- Author: https://aryancodes-dev.github.io/

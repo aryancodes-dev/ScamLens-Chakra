@@ -1,0 +1,29 @@
+{
+  "background_color": "#101614",
+  "description": "Paste a suspicious message, link, job offer or payment request and check it against real scam patterns, on this device. Student Chakra edition: typed decisions, decision log, confidence gates, human escalation, reversibility and built-in evaluation.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "name": "ScamLens Chakra — Think twice. Check first.",
+  "short_name": "ScamLens Chakra",
+  "start_url": "./",
+  "theme_color": "#101614"
+}

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#101614">
+<meta name="description" content="ScamLens Chakra — a dependable decision system for the Student Chakra hackathon. Paste a suspicious message and get a typed decision with reasons.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+<title>ScamLens Chakra — Think twice. Check first.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="assets/tesseract.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+<!-- SEO: Aryan Kumar Shah -->
+<link rel="canonical" href="https://aryancodes-dev.github.io/scamlens-chakra/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Aryan Kumar Shah">
+<meta name="keywords" content="ScamLens Chakra, scam checker, Student Chakra hackathon, phishing detector, fraud detection, UPI scam, KYC scam, OTP scam, dependable decision system, ALLOW WARN BLOCK ESCALATE, Aryan Kumar Shah">
+<meta property="og:title" content="ScamLens Chakra — Think twice. Check first.">
+<meta property="og:description" content="ScamLens Chakra — a dependable decision system for the Student Chakra hackathon. Paste a suspicious message and get a typed decision with reasons.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aryancodes-dev.github.io/scamlens-chakra/">
+<meta property="og:image" content="https://aryancodes-dev.github.io/scamlens-chakra/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ScamLens Chakra — Think twice. Check first.">
+<meta name="twitter:description" content="ScamLens Chakra — a dependable decision system for the Student Chakra hackathon. Paste a suspicious message and get a typed decision with reasons.">
+<meta name="twitter:image" content="https://aryancodes-dev.github.io/scamlens-chakra/favicon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "ScamLens Chakra", "url": "https://aryancodes-dev.github.io/scamlens-chakra/", "description": "ScamLens Chakra — a dependable decision system for the Student Chakra hackathon. Paste a suspicious message and get a typed decision with reasons.", "applicationCategory": "Utilities", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Aryan Kumar Shah", "url": "https://aryancodes-dev.github.io/", "sameAs": ["https://github.com/aryancodes-dev", "https://www.linkedin.com/in/aryan-kumar-shah-933222443", "https://www.youtube.com/@aryancodes_dev", "https://www.instagram.com/aryancodes_dev", "https://x.com/aryancodes_dev"]}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ScamLens Chakra free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ScamLens Chakra is free and needs no signup. It runs as a web app and an installable PWA, on your own device."}}, {"@type": "Question", "name": "Does it upload my messages anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every check runs on your device. What you paste is never uploaded, and the decision log stays on your device too."}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "The built-in evaluation runs the real rules over 30 real examples and shows every result, including the misses: 25 of 30 correct (83.3%), with all 12 scams caught."}}, {"@type": "Question", "name": "Does the AI decide whether something is a scam?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rules decide. An AI only explains a result, only when you tap Explain, and only with your own key, which stays on your device."}}, {"@type": "Question", "name": "What should I do if I already lost money?", "acceptedAnswer": {"@type": "Answer", "text": "Call 1930 immediately — the national helpline for financial fraud — and report it at cybercrime.gov.in."}}]}
+</script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11C7.4 20.3 4 16 4 11V5l8-3z" fill="#B8F36B"/><path d="M8.5 12.2l2.4 2.4 4.6-5" stroke="#101614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="brand-name">ScamLens</div>
+        <div class="brand-sub">Before you trust it, check it.</div>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <button class="icon-btn" id="helpBtn" type="button" aria-haspopup="dialog"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Help</span></button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"><svg class="ic ic-sm" viewBox="0 0 24 24" id="themeIcon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span id="themeLabel">Dark</span></button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Alerts</span><span class="bell-badge" id="notifBadge" hidden>0</span></button>
+  </header>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" aria-label="Sections">
+    <nav class="side-nav" aria-label="ScamLens sections">
+      <button type="button" data-nav="scanner" data-tab-goto="message" aria-current="page"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Scanner</button>
+      <button type="button" data-nav="scanner" data-tab-goto="link"><svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links</button>
+      <button type="button" data-nav="scanner" data-tab-goto="job"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Offers</button>
+      <button type="button" data-nav="history"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>History</button>
+      <button type="button" data-nav="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>Reports</button>
+      <button type="button" data-nav="decisions"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Decisions</button>
+      <button type="button" data-nav="evaluation"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>Evaluation</button>
+      <button type="button" data-nav="guides"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Safety guides</button>
+      <button type="button" data-nav="settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+    </nav>
+    <div class="side-card">
+      <h3><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private by design</h3>
+      <p>Checks run on this device. Nothing you paste is uploaded by ScamLens, and history stays in this browser unless you sign in and sync it (Settings &rarr; Profile &amp; Account). You can delete it any time.</p>
+    </div>
+    <div class="helpline-card">
+      <h3>Lost money to fraud?</h3>
+      <div class="big"><a href="tel:1930" class="no-decor">Call 1930</a></div>
+      <p>National helpline for financial fraud. Call immediately — speed decides whether the bank can stop it. Also report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <!-- Scanner view -->
+    <div class="view active" id="view-scanner">
+      <div class="view-stack">
+        <section class="hero" aria-labelledby="heroTitle">
+          <span class="hero-eyebrow"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Free &middot; No signup &middot; On this device &middot; Student Chakra edition</span>
+          <h1 id="heroTitle">Think twice.<br><em>Check first.</em></h1>
+          <p class="lede">Paste a message or URL, and ScamLens checks it against real scam patterns — urgency, OTP traps, fake jobs, UPI tricks and more — before you tap, pay or reply.</p>
+          <div class="hero-search">
+            <label class="vh" for="heroInput">Paste a message or URL</label>
+            <input type="text" id="heroInput" placeholder="Paste message or URL…" autocomplete="off">
+            <button class="btn" id="heroAnalyze" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Analyze risk</button>
+          </div>
+          <p class="hero-note">Rule-based checking only — not a live threat lookup. It can flag risk, but it can never prove something is 100% safe.</p>
+        </section>
+
+        <div class="quick-actions" role="group" aria-label="Quick checks">
+          <button type="button" data-quick="message" aria-pressed="true"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>Check a message</b><span>SMS, WhatsApp, email</span></button>
+          <button type="button" data-quick="link" aria-pressed="false"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><b>Check a link</b><span>Shorteners, lookalikes, http</span></button>
+          <button type="button" data-quick="job" aria-pressed="false"><svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><b>Check a job offer</b><span>Fees, “earn per day”, no interview</span></button>
+          <button type="button" data-quick="payment" aria-pressed="false"><svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><b>Check a payment</b><span>UPI, QR, collect requests</span></button>
+          <button type="button" class="shot" data-quick="screenshot" aria-pressed="false"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><b>Scan a screenshot</b><span>Text is read from the image on this device</span></button>
+        </div>
+
+        <div class="card" id="scannerCard">
+          <div class="tabs" role="tablist" aria-label="Checker type">
+            <button class="tab" role="tab" aria-selected="true" data-tab="message"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="link"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Link</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="job"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Job offer</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="payment"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Payment</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="screenshot"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Screenshot</button>
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="panel active" id="panel-message" role="tabpanel">
+            <h2>Check a message</h2>
+            <p class="desc">Paste the full SMS, WhatsApp or email text exactly as you received it — including any link inside it.</p>
+            <label class="flabel" for="msgText">Message text</label>
+            <textarea id="msgText" placeholder="Paste the suspicious message here…"></textarea>
+            <label class="flabel">Do you know this sender?</label>
+            <div class="radio-row" id="msgSender">
+              <label><input type="radio" name="msgSender" value="known"> Yes, saved contact</label>
+              <label><input type="radio" name="msgSender" value="unknown" checked> No — unknown number / sender</label>
+              <label><input type="radio" name="msgSender" value="unsure"> Not sure</label>
+            </div>
+            <div class="row">
+              <button class="btn" data-check="message">Check this message</button>
+              <button class="btn secondary" data-example="message">Example — try it</button>
+              <button class="btn ghost" data-clear="msgText">Clear</button>
+            </div>
+            <p class="example-note">The example is a made-up sample message so you can see how the checker works. It is not a real report.</p>
+          </div>
+
+          <!-- LINK -->
+          <div class="panel" id="panel-link" role="tabpanel">
+            <h2>Check a link</h2>
+            <p class="desc">Paste the real link. If the message showed one address but tapping opens another, add both — a mismatch is a classic scam trick.</p>
+            <label class="flabel" for="linkUrl">Link / URL to check</label>
+            <input type="text" id="linkUrl" class="mono" placeholder="https://…" autocomplete="off">
+            <label class="flabel" for="linkDisplay">Text the link showed (optional)</label>
+            <input type="text" id="linkDisplay" class="mono" placeholder="e.g. www.sbi.co.in — what was written on the button or text">
+            <label class="flabel" for="linkContext">Any message that came with the link (optional)</label>
+            <textarea id="linkContext" class="ta-short" placeholder="Paste the message around the link, if there was one…"></textarea>
+            <label class="flabel">Do you know this sender?</label>
+            <div class="radio-row">
+              <label><input type="radio" name="linkSender" value="known"> Yes, saved contact</label>
+              <label><input type="radio" name="linkSender" value="unknown" checked> No — unknown number / sender</label>
+              <label><input type="radio" name="linkSender" value="unsure"> Not sure</label>
+            </div>
+            <div class="row">
+              <button class="btn" data-check="link">Check this link</button>
+              <button class="btn secondary" data-example="link">Example — try it</button>
+              <button class="btn ghost" data-clear-multi="linkUrl,linkDisplay,linkContext">Clear</button>
+            </div>
+            <p class="example-note">The example is a made-up sample link so you can see how the checker works. It is not a real report. ScamLens reads the link text only — it never opens or visits the link.</p>
+          </div>
+
+          <!-- JOB -->
+          <div class="panel" id="panel-job" role="tabpanel">
+            <h2>Check a job offer</h2>
+            <p class="desc">Paste the job message or offer. Real employers do not ask you to pay for a job, a kit or registration before you start.</p>
+            <label class="flabel" for="jobText">Job offer text</label>
+            <textarea id="jobText" placeholder="Paste the job offer here…"></textarea>
+            <label class="flabel">Do you know this sender / company contact?</label>
+            <div class="radio-row">
+              <label><input type="radio" name="jobSender" value="known"> Yes, verified contact</label>
+              <label><input type="radio" name="jobSender" value="unknown" checked> No — unknown number / sender</label>
+              <label><input type="radio" name="jobSender" value="unsure"> Not sure</label>
+            </div>
+            <div class="row">
+              <button class="btn" data-check="job">Check this job offer</button>
+              <button class="btn secondary" data-example="job">Example — try it</button>
+              <button class="btn ghost" data-clear="jobText">Clear</button>
+            </div>
+            <p class="example-note">The example is a made-up sample offer so you can see how the checker works. It is not a real report.</p>
+          </div>
+
+          <!-- PAYMENT -->
+          <div class="panel" id="panel-payment" role="tabpanel">
+            <h2>Check a payment request</h2>
+            <p class="desc">Someone asking you to pay, scan a QR code, or approve a collect request? Check it first. Remember: scanning a QR code or entering your PIN always sends money — it never receives it.</p>
+            <label class="flabel" for="payText">What did they ask? Paste the request message</label>
+            <textarea id="payText" class="ta-tall" placeholder="Paste the payment request message here…"></textarea>
+            <label class="flabel" for="payUpi">UPI ID they gave (optional)</label>
+            <input type="text" id="payUpi" class="mono" placeholder="e.g. name@okhdfcbank" autocomplete="off">
+            <label class="flabel">Do you know the person asking for payment?</label>
+            <div class="radio-row">
+              <label><input type="radio" name="paySender" value="known"> Yes, I know them</label>
+              <label><input type="radio" name="paySender" value="unknown" checked> No — a stranger</label>
+              <label><input type="radio" name="paySender" value="unsure"> Not sure</label>
+            </div>
+            <div class="row">
+              <button class="btn" data-check="payment">Check this payment request</button>
+              <button class="btn secondary" data-example="payment">Example — try it</button>
+              <button class="btn ghost" data-clear-multi="payText,payUpi">Clear</button>
+            </div>
+            <p class="example-note">The example is a made-up sample request so you can see how the checker works. It is not a real report.</p>
+          </div>
+
+          <!-- SCREENSHOT -->
+          <div class="panel" id="panel-screenshot" role="tabpanel">
+            <h2>Check a screenshot</h2>
+            <p class="desc">Upload a screenshot of the message. ScamLens reads the text from the image on this device (OCR), shows it to you to correct, then runs the same checks. The image is not uploaded to any server by ScamLens.</p>
+            <label class="filebtn" for="shotFile"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Choose screenshot (JPG / PNG)</label>
+            <input type="file" id="shotFile" accept="image/*">
+            <span id="shotName" class="example-note"></span>
+            <div id="ocrProgress"><span id="ocrMsg">Reading text from your screenshot…</span> <span id="ocrPct">0%</span><div class="bar"><i id="ocrBar"></i></div></div>
+            <label class="flabel" for="shotText">Text read from the screenshot — check and correct it, then run the check</label>
+            <textarea id="shotText" placeholder="The text from your screenshot will appear here. You can also type or paste text here directly."></textarea>
+            <label class="flabel">Do you know this sender?</label>
+            <div class="radio-row">
+              <label><input type="radio" name="shotSender" value="known"> Yes, saved contact</label>
+              <label><input type="radio" name="shotSender" value="unknown" checked> No — unknown number / sender</label>
+              <label><input type="radio" name="shotSender" value="unsure"> Not sure</label>
+            </div>
+            <div class="row">
+              <button class="btn" data-check="screenshot">Check this text</button>
+              <button class="btn secondary" data-example="screenshot">Example — try it</button>
+              <button class="btn ghost" data-clear="shotText">Clear</button>
+            </div>
+            <p class="example-note">The example is a made-up sample message so you can see how the checker works. It is not a real report.</p>
+          </div>
+
+          <div class="honest" role="note"><strong>How this works — honestly:</strong> This is rule-based checking on the text and link you gave. It is <strong>NOT</strong> a live threat-intelligence lookup and it cannot confirm a message is genuinely safe. It flags patterns that real scams commonly use, so you can slow down and verify before you act.</div>
+        </div>
+
+        <!-- RESULT (empty / processing / success / error states render here) -->
+        <div id="result" aria-live="polite"></div>
+
+        <section class="block" aria-labelledby="homeHistTitle">
+          <div class="hist-head">
+            <div>
+              <h2 id="homeHistTitle">Your recent checks</h2>
+              <p class="desc mb0">Your latest checks on this device. Open History to see everything, grouped by day.</p>
+            </div>
+            <button class="btn secondary small" type="button" id="homeOpenHistoryBtn">Open History</button>
+          </div>
+          <div class="mini-hist" id="homeHistoryList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- History view (dedicated) -->
+    <div class="view" id="view-history">
+      <div class="view-stack">
+        <section class="block">
+          <div class="hist-head">
+            <div>
+              <h2>Your History</h2>
+              <p class="hist-count" id="historyCount">Past checks saved on this device only, in this browser.</p>
+            </div>
+            <button class="btn danger-ghost small" type="button" id="clearHistoryBtn">Clear all history</button>
+          </div>
+          <div id="historyList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Reports view -->
+    <div class="view" id="view-reports">
+      <div class="view-stack">
+        <section class="block">
+          <h2>Report a pattern</h2>
+          <p class="desc">Got a scam message? Save its key phrase here. Next time a check on <b>this device</b> matches it, ScamLens will label it “Known reported”.</p>
+          <p class="desc"><b>Reported on this device only — not a public database.</b> Reports are stored in this browser and never leave your phone from this page. To report to the authorities, use the official links in “What to do now” after a check.</p>
+          <label class="flabel" for="repPattern">Key phrase from the scam (e.g. “pay registration fee to start work”)</label>
+          <input type="text" id="repPattern" placeholder="Type the exact suspicious phrase…">
+          <label class="flabel" for="repType">Type</label>
+          <select id="repType">
+            <option>Message / SMS</option><option>Link / URL</option><option>Job offer</option><option>Payment / UPI request</option><option>Other</option>
+          </select>
+          <div class="row"><button class="btn" id="saveReportBtn">Save report on this device</button></div>
+          <div id="reportList"></div>
+        </section>
+      </div>
+    </div>
+
+
+    <!-- Decisions view (Student Chakra edition) -->
+    <div class="view" id="view-decisions">
+      <div class="view-stack">
+        <section class="block">
+          <h2>Your Decisions</h2>
+          <p class="desc">Every check ScamLens runs is a <b>typed decision</b> — text, link, brand, then one final decision made from them. Each one records what was checked, which rules matched and why, and how confident the system was. <b>Nothing in this log is ever deleted.</b> If a decision was wrong, undo it — the undo is recorded too, and the original stays.</p>
+          <h3 class="set-h">Needs your decision</h3>
+          <p class="desc">When confidence is low (below 50), ScamLens refuses to decide on its own. The case waits here for you — you pick Allow or Block, and your pick is recorded as a human decision.</p>
+          <div id="queueList"></div>
+          <h3 class="set-h">AI explanation (optional)</h3>
+          <p class="desc">The AI never decides — it only explains, and only when you ask. Save your own Groq or Gemini key on this device to get an AI explanation for a low-confidence result. No key? The built-in plain-language explanation works instead, and the app works fully without any key.</p>
+          <label class="flabel" for="llmProvider">Provider</label>
+          <select id="llmProvider">
+            <option value="groq">Groq (free tier)</option>
+            <option value="gemini">Gemini (free tier)</option>
+          </select>
+          <label class="flabel" for="llmKey">Your API key (stored on this device only)</label>
+          <input type="password" id="llmKey" class="mono" placeholder="Paste your key here — it never leaves this device except to your chosen provider, only when you tap Explain" autocomplete="off">
+          <div class="row">
+            <button class="btn small" type="button" id="llmSaveBtn">Save key on this device</button>
+            <button class="btn secondary small" type="button" id="llmClearBtn">Remove saved key</button>
+          </div>
+          <p class="example-note" id="llmStatus" role="status"></p>
+          <h3 class="set-h">Permissions — what this app may and may not do</h3>
+          <p class="desc"><b>ScamLens never sends your data anywhere.</b> Checks run on this device, decisions stay in this browser, and the optional AI key is only sent to the provider you chose, only when you tap “Explain”. ScamLens never collects your Aadhaar number, OTP, bank details, passwords or PINs — and it never asks for them. It never opens the links you check.</p>
+          <h3 class="set-h">Decision Log</h3>
+          <p class="desc" id="logCount"></p>
+          <div class="row">
+            <button class="btn secondary small" type="button" data-log-filter="all" aria-pressed="true">All</button>
+            <button class="btn secondary small" type="button" data-log-filter="pending" aria-pressed="false">Needs decision</button>
+            <button class="btn secondary small" type="button" data-log-filter="human" aria-pressed="false">Human decisions</button>
+            <button class="btn secondary small" type="button" data-log-filter="reversed" aria-pressed="false">Reversed</button>
+            <button class="btn secondary small" type="button" id="exportLogBtn">Export log (.json)</button>
+          </div>
+          <div id="decisionLogList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Evaluation view (Student Chakra edition) -->
+    <div class="view" id="view-evaluation">
+      <div class="view-stack">
+        <section class="block">
+          <h2>Evaluation — honest numbers</h2>
+          <p class="desc">This is a built-in test of the real rules: 30 hand-written examples — 12 scams, 12 safe messages, and 6 tricky-safe ones (genuinely safe messages that look urgent or official). “Run evaluation” runs the same rules the app uses on all 30 and counts the results. <b>No numbers here are typed in by hand — every one is computed from the run.</b> Misses are shown, not hidden.</p>
+          <div class="row"><button class="btn" id="evalRunBtn" type="button">Run evaluation</button></div>
+          <div id="evalResults"><p class="empty">No evaluation run yet on this device. Press “Run evaluation” — it takes less than a second, and everything runs on this device.</p></div>
+          <h3 class="set-h">The evaluation set — all 30 items</h3>
+          <p class="desc">Read them all. Nothing is hidden: these are the exact messages the evaluation runs.</p>
+          <div id="evalSetList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Settings view -->
+    <div class="view" id="view-settings">
+      <div class="view-stack">
+        <section class="block">
+          <h2>Settings</h2>
+          <p class="desc">Your account, appearance, language, notifications and data — all in one place. Everything here is saved on this device, in this browser, except your account, which lives on your own backend when you sign in.</p>
+
+          <!-- Profile & Account -->
+          <h3 class="set-h" id="settingsAccountHead">Profile &amp; Account</h3>
+          <p class="desc" id="accountNote">Sign in with your own-backend account (email + password) to sync your history across devices. No account yet? Sign up here — the same login works in all 7 apps on your own backend.</p>
+          <div id="authSignedOut">
+            <label class="flabel" for="authName">Your name (sign-up only)</label>
+            <input type="text" id="authName" placeholder="Your full name" autocomplete="name">
+            <label class="flabel" for="authEmail">Email</label>
+            <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email">
+            <label class="flabel" for="authPass">Password</label>
+            <input type="password" id="authPass" placeholder="At least 8 characters" autocomplete="current-password">
+            <div class="row">
+              <button class="btn small" type="button" id="authSignInBtn">Sign in</button>
+              <button class="btn secondary small" type="button" id="authSignUpBtn">Sign up</button>
+            </div>
+            <p class="example-note">No backend connected yet? Connect it first in Developer Only at the bottom of this page — sign-in needs your own backend&apos;s web address.</p>
+            <div class="set-divider"></div>
+            <label class="flabel" for="authOtp">Email OTP code</label>
+            <input type="text" id="authOtp" placeholder="6-digit code" autocomplete="one-time-code" inputmode="numeric">
+            <div class="row">
+              <button class="btn secondary small" type="button" id="authOtpSendBtn">Email me an OTP code</button>
+              <button class="btn secondary small" type="button" id="authOtpVerifyBtn">Verify OTP &amp; sign in</button>
+            </div>
+            <p class="example-note">Honest note: the backend prints the OTP code in its own server log — no SMS is ever sent. Use email + password as your real login; OTP is for testing only.</p>
+          </div>
+          <div id="authSignedIn" hidden>
+            <p class="auth-who" id="authWho"></p>
+            <p class="desc" id="authMeta"></p>
+            <label class="flabel" for="profileName">Display name</label>
+            <div class="row">
+              <input type="text" id="profileName" placeholder="Your name" autocomplete="name" class="grow-input">
+              <button class="btn secondary small" type="button" id="saveProfileNameBtn">Save name</button>
+            </div>
+            <div class="row">
+              <button class="btn small" type="button" id="authSyncBtn">Sync my history now</button>
+              <button class="btn secondary small" type="button" id="authSignOutBtn">Sign out</button>
+            </div>
+            <p class="example-note">Signing out keeps this device&apos;s copy of your history on this device. Sign in on any device with the same account to see your synced history.</p>
+          </div>
+          <p class="example-note" id="authStatus" role="status"></p>
+
+          <!-- Appearance -->
+          <h3 class="set-h">Appearance</h3>
+          <p class="desc">Light, dark, or follow your phone / system setting.</p>
+          <div class="seg-row" role="group" aria-label="Appearance">
+            <button type="button" class="seg-btn" data-theme-choice="light">Light</button>
+            <button type="button" class="seg-btn" data-theme-choice="dark">Dark</button>
+            <button type="button" class="seg-btn" data-theme-choice="system">System</button>
+          </div>
+
+          <!-- Language -->
+          <h3 class="set-h">Language</h3>
+          <label class="flabel" for="setLang">App language</label>
+          <select id="setLang">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+          <p class="example-note">Saved on this device. The app interface is in English today — this choice is remembered for when more languages are added. Checks and safety guides stay in English for now.</p>
+
+          <!-- Notifications -->
+          <h3 class="set-h" id="settingsNotifHead">Notifications</h3>
+          <p class="desc">Alerts made on this device only — ScamLens has no notification server and sends nothing anywhere to create them. High-risk check results and saved reports appear in the notification centre below.</p>
+          <div class="row">
+            <button class="btn secondary small" type="button" id="notifEnableBtn">Enable device notifications</button>
+            <button class="btn secondary small" type="button" id="notifTestBtn">Send test notification</button>
+          </div>
+          <p class="example-note" id="notifPermText">Checking notification support…</p>
+          <div class="row">
+            <button class="btn secondary small" type="button" id="notifInAppBtn" aria-pressed="true">In-app notifications: On</button>
+            <button class="btn secondary small" type="button" id="notifHighBtn" aria-pressed="true">High-risk check alerts: On</button>
+          </div>
+          <div class="notif-head">
+            <b>Notification centre</b>
+            <span class="notif-head-btns"><button class="btn ghost small" type="button" id="notifMarkAllBtn">Mark all as read</button>
+            <button class="btn ghost small" type="button" id="notifClearBtn">Clear</button></span>
+          </div>
+          <div id="notifList"></div>
+
+          <!-- Privacy & Data -->
+          <h3 class="set-h">Privacy &amp; Data</h3>
+          <p class="desc">Checks run on this device against patterns built into the app. What you paste is not uploaded by ScamLens, links you check are never opened, and your history and reports stay in this browser until you delete them — unless you sign in and sync them to your own backend.</p>
+          <div class="set-row">
+            <div class="grow"><b>Export my data</b><span>Download everything saved on this device — history, reports, notifications and settings — as one JSON file.</span></div>
+            <button class="btn secondary small" type="button" id="exportDataBtn">Export (.json)</button>
+          </div>
+          <div class="set-row">
+            <div class="grow"><b>Clear history</b><span>Delete all past checks on this device. Tap twice to confirm.</span></div>
+            <button class="btn secondary small" type="button" id="privacyClearHistoryBtn">Clear history</button>
+          </div>
+          <div class="set-row">
+            <div class="grow"><b>Clear saved data</b><span>Delete your saved reports and notifications on this device. Tap twice to confirm.</span></div>
+            <button class="btn secondary small" type="button" id="privacyClearSavedBtn">Clear saved data</button>
+          </div>
+          <div class="set-row">
+            <div class="grow"><b>Delete all my data</b><span>Delete everything ScamLens saved on this device — history, reports, notifications, settings and sign-in. Tap twice to confirm.</span></div>
+            <button class="btn danger-ghost small" type="button" id="privacyDeleteAllBtn">Delete all data</button>
+          </div>
+          <div class="set-row">
+            <div class="grow"><b>Your check history</b><span id="settingsHistCount">See every past check, grouped by day — or clear it all.</span></div>
+            <button class="btn secondary small" type="button" id="settingsOpenHistoryBtn">Open History</button>
+          </div>
+          <div class="set-row">
+            <div class="grow"><b>Reported patterns</b><span>Phrases you saved so future checks can flag them.</span></div>
+            <button class="btn secondary small" type="button" id="settingsOpenReportsBtn">Open Reports</button>
+          </div>
+          <div class="set-row">
+            <div class="grow"><b>Safety guides</b><span>What the result labels mean, and the five rules that stop most scams.</span></div>
+            <button class="btn secondary small" type="button" id="settingsOpenGuidesBtn">Open guides</button>
+          </div>
+
+          <!-- About -->
+          <h3 class="set-h">About</h3>
+          <p class="desc"><b>ScamLens</b> — Think twice. Check first. Paste a suspicious message, link, job offer or payment request and check it against real scam patterns, on this device. Version 1.3 — Student Chakra edition (typed decisions, decision log, confidence gates, human escalation, reversibility, built-in evaluation). Made by Aryan Kumar Shah.</p>
+          <p class="desc">Rule-based checking only — not a live threat lookup. It can flag risk, but it can never prove something is safe.</p>
+
+          <!-- Help -->
+          <h3 class="set-h">Help</h3>
+          <p class="desc">Shortcuts: Ctrl+Enter runs the check · Alt+1–5 switches checker · Alt+E loads the example · Alt+T switches theme · Esc closes help. Lost money to fraud? Call 1930 immediately.</p>
+          <div class="row">
+            <button class="btn secondary small" type="button" id="settingsHelpBtn">Open help</button>
+            <button class="btn secondary small" type="button" id="settingsGuidesBtn2">Safety guides</button>
+          </div>
+        </section>
+
+        <!-- Developer Only — LAST section on this page -->
+        <section class="block dev-only" id="devOnlySection">
+          <button class="dev-toggle" type="button" id="devToggleBtn" aria-expanded="false" aria-controls="devBody">
+            <svg class="ic" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span class="grow"><b>Developer Only</b><span>For the app developer only. Normal users never need anything in here.</span></span>
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dev-body" id="devBody">
+            <p class="desc">Optional sync with your own backend (Node.js + Express + SQLite) — the same server that serves all 7 of your apps. This backend uses email + password login, not a key. Leave this empty and the app works fully offline / on-device, exactly as it does now.</p>
+            <label class="flabel" for="devUrl">Own Backend API Base URL</label>
+            <input type="url" id="devUrl" class="mono" placeholder="https://aryan-own-backend.onrender.com" autocomplete="off" spellcheck="false">
+            <p class="example-note">Your live backend address, with no path at the end — no /api, no trailing slash. For a local test, http://localhost:3000 is allowed (http is only allowed for localhost).</p>
+            <div class="dev-status" id="devStatus" role="status">Status: Not connected. Paste your backend&apos;s web address above, then Save &amp; connect.</div>
+            <div class="row">
+              <button class="btn small" type="button" id="devSaveBtn">Save &amp; connect</button>
+              <button class="btn secondary small" type="button" id="devRemoveBtn">Remove saved connection</button>
+            </div>
+            <p class="example-note">How to get this address: deploy the own-backend folder (~/workspace/your_files/own-backend/) free on Render, copy its web address, paste it here. The first check can take 30–60 seconds — the free server sleeps when idle and needs a moment to wake up. The app waits and retries on its own; a slow first answer is normal, not a failure.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+
+    <!-- Safety guides view -->
+    <div class="view" id="view-guides">
+      <div class="view-stack">
+        <section class="block">
+          <h2>What the result labels mean</h2>
+          <p class="desc">ScamLens only uses these five labels. It will never call anything “100% safe” — no checker honestly can.</p>
+          <div class="defs">
+            <div class="def"><b>Matches known scam patterns</b>The text itself contains a combination that real scams use — for example, asking for an OTP together with an advance payment. This is proven from the words in front of us, not confirmed by any outside database.</div>
+            <div class="def"><b>Known reported</b>The text matches a pattern that was reported on this device (see “Report a pattern”). These are local reports only — not a public database.</div>
+            <div class="def"><b>Suspicious</b>One or more warning signs were found. Do not act on it until you verify through an official channel you already trust.</div>
+            <div class="def"><b>Unable to verify</b>There was not enough text or information to judge. That is not the same as safe — verify it another way.</div>
+            <div class="def"><b>No risk detected</b>None of the known warning patterns were found in what you gave. Scams change every day, so still stay careful — this is not a guarantee of safety.</div>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Safety guides — the five rules that stop most scams</h2>
+          <p class="desc">If you remember nothing else, remember these.</p>
+          <div class="tip-list">
+            <div class="tip"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><b>Never share your OTP, PIN, password or CVV</b><span>No bank, company or officer ever asks for them — on call, message or website. Anyone who does is trying to take your money.</span></div></div>
+            <div class="tip"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Scanning a QR code always pays money out</b><span>Receiving money never needs a QR scan or a PIN. “Scan this QR to receive your refund / prize” is always a lie.</span></div></div>
+            <div class="tip"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><b>Urgency is the trick</b><span>“Account blocked today”, “last chance”, “act in 2 hours” — scammers rush you so you act before you can think or verify. A real bank gives you time.</span></div></div>
+            <div class="tip"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><div><b>Real jobs never ask you to pay first</b><span>Registration fees, kit fees, training fees before you start — that is the job scam. Walk away, however good the pay sounds.</span></div></div>
+            <div class="tip"><svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><div><b>Verify through a channel you already trust</b><span>Never use the number or link inside the suspicious message. Go to the official website yourself, or call the number printed on your bank card.</span></div></div>
+          </div>
+          <div class="row mt16">
+            <a class="btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report at cybercrime.gov.in</a>
+            <a class="btn secondary" href="tel:1930">Call 1930</a>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Keyboard shortcuts</h2>
+          <p class="desc">Faster checking, without touching the mouse.</p>
+          <div class="shortcut-row"><span>Run the check on the open tab</span><span><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span></span></div>
+          <div class="shortcut-row"><span>Switch checker (Message / Link / Job / Payment / Screenshot)</span><span><span class="kbd">Alt</span> + <span class="kbd">1</span>–<span class="kbd">5</span></span></div>
+          <div class="shortcut-row"><span>Load the example for the open tab</span><span><span class="kbd">Alt</span> + <span class="kbd">E</span></span></div>
+          <div class="shortcut-row"><span>Switch light / dark theme</span><span><span class="kbd">Alt</span> + <span class="kbd">T</span></span></div>
+          <div class="shortcut-row"><span>Open this help</span><span><span class="kbd">?</span></span></div>
+          <div class="shortcut-row"><span>Close the full-screen report</span><span><span class="kbd">Esc</span></span></div>
+        </section>
+      </div>
+    </div>
+
+    <footer>ScamLens checks patterns in what you paste — it never opens links, never asks for your OTP, PIN or password, and never takes payments. If money has already left your account, call <a href="tel:1930">1930</a> immediately. Checks and reports stay on this device unless you sign in and sync them to your own backend.</footer>
+  </main>
+
+  <!-- ===== Right rail: threat alerts / tips (real local data only) ===== -->
+  <aside class="rail" aria-label="Threat alerts and tips">
+    <div class="rail-card">
+      <h3><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Threat alerts</h3>
+      <p class="sub">Common scam patterns this checker watches for — not a live feed.</p>
+      <div class="alert-item"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><b>OTP + payment together</b><span>The strongest scam signal: any message asking for an OTP and a payment in the same breath.</span></div></div>
+      <div class="alert-item"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><b>Fake KYC / account-blocked texts</b><span>“Update KYC or your account stops today” with a short link is the most-reported bank scam format.</span></div></div>
+      <div class="alert-item"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><b>“Scan QR to receive money”</b><span>Receiving money never needs a QR scan. Every such request is a payment-out trap.</span></div></div>
+      <div class="alert-item"><svg class="ic" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><b>Pay-first job offers</b><span>Registration, kit or training fees before starting work — the job disappears after you pay.</span></div></div>
+    </div>
+    <div class="rail-card">
+      <h3><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>On this device</h3>
+      <p class="sub">Counts from this browser only — nothing is sent anywhere.</p>
+      <div class="stat-row"><span>Checks done</span><b id="statChecks">0</b></div>
+      <div class="stat-row"><span>High-risk results</span><b id="statHigh">0</b></div>
+      <div class="stat-row"><span>Patterns reported</span><b id="statReports">0</b></div>
+      <div class="row mt12"><button class="btn secondary small block" type="button" id="railHistoryBtn">View history</button></div>
+    </div>
+    <div class="rail-card">
+      <h3><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Quick safety tip</h3>
+      <p class="sub">One habit that stops most scams:</p>
+      <p class="fs14">Before you pay, share a code, or tap a link — stop for 30 seconds and ask: <b>did I expect this message, from this sender?</b> If the answer is no, verify it through the official app or the number on your card first.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Fixed mobile Protect-me bar -->
+<div class="protect-bar" role="region" aria-label="Quick actions">
+  <button class="btn" id="protectBtn" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Protect me</button>
+  <button class="btn secondary" id="newCheckBtn" type="button">New check</button>
+</div>
+
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Help &amp; shortcuts</h2>
+  <p class="help-intro">ScamLens checks pasted text and links against real scam patterns, on this device. It never opens links, never uploads what you paste, and never calls anything “100% safe”.</p>
+  <div class="shortcut-row"><span>Run the check on the open tab</span><span><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span></span></div>
+  <div class="shortcut-row"><span>Switch checker</span><span><span class="kbd">Alt</span> + <span class="kbd">1</span>–<span class="kbd">5</span></span></div>
+  <div class="shortcut-row"><span>Load the example</span><span><span class="kbd">Alt</span> + <span class="kbd">E</span></span></div>
+  <div class="shortcut-row"><span>Switch theme</span><span><span class="kbd">Alt</span> + <span class="kbd">T</span></span></div>
+  <div class="shortcut-row"><span>Close this help</span><span><span class="kbd">Esc</span></span></div>
+  <div class="row"><button class="btn block" id="helpCloseBtn" type="button">Got it</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+
+
+<script src="app.js"></script>
+<script src="decision-engine.js"></script>
+<script src="chakra.js"></script>
+
+
+<!-- SEO: answer-first summary + FAQ (Student Chakra edition) -->
+<section style="background:#101614;color:#e8f0e8;padding:32px 20px 40px;margin:0" aria-label="About ScamLens Chakra">
+<div style="max-width:860px;margin:0 auto">
+<h2 style="color:#b8f36b;font-size:22px;margin:0 0 12px">What is ScamLens Chakra?</h2>
+<p style="font-size:16px;line-height:1.6;margin:0 0 24px">ScamLens Chakra is a dependable decision system for the Student Chakra hackathon. Paste a suspicious message, link, job offer or payment request and get a typed decision &mdash; ALLOW, WARN, BLOCK or ESCALATE &mdash; with plain-language reasons, confidence gates, a human escalation queue and a decision log that never deletes anything. Free, no signup, works offline on your device.</p>
+<h2 style="color:#b8f36b;font-size:22px;margin:0 0 12px">Frequently asked questions</h2>
+<h3 style="font-size:16px;margin:0 0 6px">Is ScamLens Chakra free?</h3>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px">Yes. ScamLens Chakra is free and needs no signup. It runs as a web app and an installable PWA, on your own device.</p>
+<h3 style="font-size:16px;margin:0 0 6px">Does it upload my messages anywhere?</h3>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px">No. Every check runs on your device. What you paste is never uploaded, and the decision log stays on your device too.</p>
+<h3 style="font-size:16px;margin:0 0 6px">How accurate is it?</h3>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px">The built-in evaluation runs the real rules over 30 real examples and shows every result, including the misses: 25 of 30 correct (83.3%), with all 12 scams caught. The misses are shown on the Evaluation page, not hidden.</p>
+<h3 style="font-size:16px;margin:0 0 6px">Does the AI decide whether something is a scam?</h3>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px">No. Rules decide. An AI only explains a result, only when you tap Explain, and only with your own key, which stays on your device. Without a key, the built-in plain-language explanation is used.</p>
+<h3 style="font-size:16px;margin:0 0 6px">What should I do if I already lost money?</h3>
+<p style="font-size:15px;line-height:1.6;margin:0">Call 1930 immediately &mdash; the national helpline for financial fraud &mdash; and report it at cybercrime.gov.in. Speed decides whether the bank can stop the money.</p>
+</div>
+</section>
+<!-- SEO: Aryan Kumar Shah -->
+<div style="text-align:center;padding:28px 16px 32px"><a href="https://github.com/aryancodes-dev/scamlens-chakra" target="_blank" rel="noopener" style="display:inline-block;background:#111827;color:#ffffff;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:none;padding:12px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)">⭐ Star on GitHub</a><p style="font:400 13px/1.5 system-ui,-apple-system,sans-serif;color:#888888;margin:10px 0 0">Like this project? Star the repo on GitHub — it helps more people find it. Free &amp; open source.</p></div>
+</body>
+</html>
